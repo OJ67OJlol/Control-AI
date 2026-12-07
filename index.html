@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131c;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      background: #1c2233;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #72a7ff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1c2233;
+      border: 1px solid #303951;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input, textarea {
+      background: #10131c;
+      color: white;
+      border: 1px solid #3a4560;
+    }
+
+    button {
+      background: #477dff;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #315fce;
+    }
+
+    .secondary {
+      background: #343d53;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    #status {
+      color: #a9b8d8;
+    }
+
+    .game {
+      border: 1px solid #3a4560;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Universal AI</h1>
+  <span id="userLabel">Not signed in</span>
+</header>
+
+<main>
+
+  <!-- Sign-in screen -->
+  <section id="login" class="card">
+    <h2>Your Personal AI</h2>
+    <p>Create an account to access your own AI dashboard.</p>
+
+    <input id="email" type="email"
+      placeholder="Email address">
+
+    <input id="password" type="password"
+      placeholder="Password">
+
+    <button onclick="signUp()">Create Account</button>
+    <button class="secondary" onclick="signIn()">
+      Sign In
+    </button>
+
+    <p id="loginStatus"></p>
+  </section>
+
+  <!-- Personal dashboard -->
+  <section id="dashboard">
+
+    <div class="card">
+      <h2>Your AI Assistant</h2>
+      <p>
+        Your personal assistant and your connected games.
+      </p>
+
+      <p id="accountInfo"></p>
+
+      <button class="secondary" onclick="connectGame()">
+        Connect a Game Account
+      </button>
+
+      <button class="secondary" onclick="signOut()">
+        Sign Out
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Your Games</h2>
+
+      <div class="game">
+        <h3>Fortnite Battle Royale</h3>
+        <p>Personal gaming assistant</p>
+
+        <button onclick="selectGame('Fortnite')">
+          Select Fortnite
+        </button>
+      </div>
+
+      <div class="game">
+        <h3>Roblox</h3>
+        <p>Personal gaming assistant</p>
+
+        <button onclick="selectGame('Roblox')">
+          Select Roblox
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tell Your AI What to Do</h2>
+
+      <textarea id="command"
+        placeholder="Tell your AI what to do in the game..."
+        rows="4"></textarea>
+
+      <button onclick="sendCommand()">
+        Send Command
+      </button>
+
+      <p id="status">Your AI is waiting for a command.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  let currentUser = null;
+  let selectedGame = null;
+
+  // Temporary demonstration account system.
+  // Replace this with secure server authentication.
+
+  function signUp() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      alert("Enter your email and password.");
+      return;
+    }
+
+    alert(
+      "This demo does not create real accounts yet. " +
+      "A secure authentication backend is required."
+    );
+  }
+
+  function signIn() {
+    alert(
+      "Real sign-in will be added using secure authentication."
+    );
+  }
+
+  function signOut() {
+    currentUser = null;
+    selectedGame = null;
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.getElementById("userLabel").textContent = "Not signed in";
+  }
+
+  function connectGame() {
+    alert(
+      "Game account connections will use official sign-in " +
+      "methods where supported."
+    );
+  }
+
+  function selectGame(game) {
+    selectedGame = game;
+
+    document.getElementById("status").textContent =
+      game + " selected. Enter a command for your AI.";
+  }
+
+  function sendCommand() {
+    const command =
+      document.getElementById("command").value.trim();
+
+    if (!selectedGame) {
+      alert("Select a game first.");
+      return;
+    }
+
+    if (!command) {
+      alert("Enter a command.");
+      return;
+    }
+
+    document.getElementById("status").textContent =
+      "Command received: " + command +
+      ". The game-playing AI is not connected yet.";
+  }
+</script>
+
+</body>
+</html>
